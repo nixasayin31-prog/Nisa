@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nisa'nın Mavi Dünyası</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;400;600&family=Lora:italic,wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="sea-gradient"></div>
+
+    <nav>
+        <a onclick="showPage('home')">Giriş</a>
+        <a onclick="showPage('mektup')">Sonsuz Mektup</a>
+        <a onclick="showPage('nedenler')">Neden Nisa?</a>
+        <a onclick="showPage('anket')">Senin Notun</a>
+    </nav>
+
+    <div id="home" class="page active">
+        <div class="hero-content">
+            <p class="pre-title">OKYANUSUMUN İNCİSİNE</p>
+            <h1>Nisa</h1>
+            <p class="hero-motto">"Seninle hayat, gökyüzünün en güzel mavisi..."</p>
+        </div>
+    </div>
+
+    <div id="mektup" class="page">
+        <div class="content-card">
+            <h2>Sonsuz Bir Mektup</h2>
+            <div class="text-area">
+                <p>Canım Nisa, bu satırları yazarken her bir kelimenin senin ruhundaki o eşsiz maviye dokunmasını diliyorum. Hayatıma girdiğin o günden beri, her şeyin rengi değişti. Eskiden sıradan gelen gökyüzü, şimdi senin gözlerindeki o derinliği hatırlatıyor bana. Bir insan nasıl olur da hiçbir şey yapmadan sadece varlığıyla bir başkasının dünyasını bu kadar güzelleştirebilir? Sen bunu her saniye, her nefesinde yapıyorsun.</p>
+                <p>Maviye olan sevgin aslında senin ruhunun bir yansımasıymış, bunu seni tanıdıkça çok daha iyi anladım. Sen; denizin o dingin, huzur veren ama bir o kadar da derin ve keşfedilmeyi bekleyen gizemisin. Seninle geçirdiğimiz en sıradan an bile, hafızamda dünyanın en değerli sanat eseri gibi asılı duruyor. Bir kahveyi içişin, bir şeye odaklandığında kaşlarını hafifçe çatışın, ansızın gelen o eşsiz gülüşün... Hepsi ama hepsi kalbimin ritmini değiştiren birer mucize.</p>
+                <p>Bazen hayat çok hızlı akıyor, dünya çok gürültülü bir yer haline geliyor. Ama senin yanına geldiğimde, sanki tüm dünya sessize alınıyor ve sadece senin huzur veren nefesin duyuluyor. Sen benim sığınağımsın Nisa. En yorgun olduğumda başımı omzuna yaslayabildiğim, en mutlu olduğumda sevincimi ilk sana koşarak anlatmak istediğim tek kişisin. Seninle geçen her dakika, ömrüme eklenen bir ödül gibi.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="nedenler" class="page">
+        <div class="content-card">
+            <h2>Neden Sen?</h2>
+            <div class="text-area">
+                <p>Bu sorunun cevabı o kadar uzun ki, bir okyanusun damlalarını saymak kadar imkansız. Çünkü seni sevmemin tek bir nedeni yok; seni sevmemin binlerce küçük, milyonlarca büyük sebebi var. Sen, bu dünyada karşılaştığım en saf, en gerçek ve en duru insansın. İnsanların maskelerle gezdiği bu dünyada, senin o şeffaf ve parlayan kalbin bana her zaman doğru yolu gösteren bir kutup yıldızı oldu.</p>
+                <p>Neden sen? Çünkü seninleyken kendimi tamamlanmış hissediyorum. Sanki ruhumun kayıp parçasıydın da, seni bulduğumda her şey yerli yerine oturdu. Senin adaletli duruşun, sevdiklerine olan bağlılığın ve en küçük canlıya bile merhametle bakan o güzel gözlerin... İşte bunlar seni Nisa yapan, beni sana tutsak eden detaylar. Seninle tartışmayı bile seviyorum çünkü biliyorum ki biz ne olursa olsun sonunda yine birbirimizin elini tutacağız.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="anket" class="page">
+        <div class="content-card">
+            <h2>Senin Düşüncelerin</h2>
+            <p style="text-align: center; margin-bottom: 20px;">Seni bu kadar çok seven biri hakkında ne düşünüyorsun Nisa?</p>
+            
+            <div class="survey-box">
+                <label>Beni tek bir kelimeyle anlatır mısın?</label>
+                <input type="text" id="word" placeholder="Senin için ben kimim?">
+
+                <label>En sevdiğin ortak anımız hangisi?</label>
+                <textarea id="memory" rows="3" placeholder="O günü asla unutamam dediğin..."></textarea>
+
+                <label>Mavi sence neden bize bu kadar çok yakışıyor?</label>
+                <input type="text" id="blueWhy" placeholder="Çünkü biz gökyüzüyüz...">
+
+                <button class="survey-btn" onclick="submitSurvey()">Bana Gönder ❤️</button>
+            </div>
+            
+            <div id="thankYou" class="thank-you-msg">
+                Teşekkür ederim sevgilim! Bu yazdıkların kalbimde sonsuza kadar saklı kalacak.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo(0,0);
+        }
+
+        function submitSurvey() {
+            const word = document.getElementById('word').value;
+            if(word.trim() === "") {
+                alert("Lütfen bir şeyler yaz Nisa!");
+                return;
+            }
+            document.querySelector('.survey-box').style.display = 'none';
+            document.getElementById('thankYou').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
